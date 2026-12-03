@@ -2,18 +2,18 @@ version: 2
 jobs:
   build:
     docker:
-      - image: circleci/node:10.15.3
+      - image: cimg/node:24.0.0
     steps:
       - checkout
-      - run: yarn
-      - run: yarn build
+      - run: npm ci
+      - run: npm run build
   test:
     docker:
-      - image: circleci/node:10.15.3
+      - image: cimg/node:24.0.0
     steps:
       - checkout
-      - run: yarn
-      - run: yarn test --coverage
+      - run: npm ci
+      - run: npm test -- --coverage
       - store_artifacts:
           path: coverage
           prefix: coverage
